@@ -20,12 +20,12 @@ export const IMG = {
 }
 
 export const categories: Category[] = [
-  { id: 'men', name: 'Men', emoji: '💈', color: 'from-sky-100 to-sky-50' },
-  { id: 'women', name: 'Women', emoji: '💇‍♀️', color: 'from-pink-100 to-pink-50' },
-  { id: 'spa', name: 'Spa', emoji: '🧖', color: 'from-emerald-100 to-emerald-50' },
-  { id: 'bridal', name: 'Bridal', emoji: '👰', color: 'from-amber-100 to-amber-50' },
-  { id: 'nails', name: 'Nails', emoji: '💅', color: 'from-fuchsia-100 to-fuchsia-50' },
-  { id: 'makeup', name: 'Makeup', emoji: '💄', color: 'from-rose-100 to-rose-50' },
+  { id: 'men', name: 'Men', image: u('photo-1503951914875-452162b0f3f1', 320), tint: 'bg-sky-50 text-sky-600', color: 'from-sky-100 to-sky-50' },
+  { id: 'women', name: 'Women', image: u('photo-1562322140-8baeececf3df', 320), tint: 'bg-pink-50 text-pink-600', color: 'from-pink-100 to-pink-50' },
+  { id: 'spa', name: 'Spa', image: u('photo-1544161515-4ab6ce6db874', 320), tint: 'bg-emerald-50 text-emerald-600', color: 'from-emerald-100 to-emerald-50' },
+  { id: 'bridal', name: 'Bridal', image: u('photo-1519741497674-611481863552', 320), tint: 'bg-amber-50 text-amber-600', color: 'from-amber-100 to-amber-50' },
+  { id: 'nails', name: 'Nails', image: u('photo-1604654894610-df63bc536371', 320), tint: 'bg-fuchsia-50 text-fuchsia-600', color: 'from-fuchsia-100 to-fuchsia-50' },
+  { id: 'makeup', name: 'Makeup', image: u('photo-1487412947147-5cebf100ffc2', 320), tint: 'bg-rose-50 text-rose-600', color: 'from-rose-100 to-rose-50' },
 ]
 
 type SalonSeed = Omit<Salon, 'amenities' | 'about' | 'phone' | 'commissionPct' | 'address'> & { amenities?: string[] }

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Check, Store, MapPin, FileText, Landmark, Upload, Clock, ArrowLeft, Scissors, TrendingUp, Wallet, CalendarCheck } from 'lucide-react'
 import { Button, Card, Chip, cn, toast } from '../../components/ui'
-import { Logo } from '../../components/common'
+import { Logo, CategoryLabel } from '../../components/common'
 import { categories, IMG } from '../../data/mock'
 import { useDb } from '../../store'
 import { brand } from '../../config/brand'
@@ -113,7 +113,7 @@ export default function PartnerOnboarding() {
                 <div className="flex gap-2">{['unisex', 'men', 'women'].map((t) => <Chip key={t} active={form.type === t} onClick={() => up('type', t)}><span className="capitalize">{t}</span></Chip>)}</div>
               </F>
               <F l="Services offered">
-                <div className="flex flex-wrap gap-2">{categories.map((c) => <Chip key={c.id} active={form.cats.includes(c.id)} onClick={() => setForm({ ...form, cats: form.cats.includes(c.id) ? form.cats.filter((x) => x !== c.id) : [...form.cats, c.id] })}>{c.emoji} {c.name}</Chip>)}</div>
+                <div className="flex flex-wrap gap-2">{categories.map((c) => <Chip key={c.id} active={form.cats.includes(c.id)} onClick={() => setForm({ ...form, cats: form.cats.includes(c.id) ? form.cats.filter((x) => x !== c.id) : [...form.cats, c.id] })}><CategoryLabel id={c.id} name={c.name} /></Chip>)}</div>
               </F>
             </div>
           )}

@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ChevronDown, MapPin, Search, Mic, Home as HomeIcon, Crown, RotateCcw, Zap, ChevronRight, Timer } from 'lucide-react'
+import { ChevronDown, MapPin, Search, Mic, Home as HomeIcon, Crown, RotateCcw, Zap, ChevronRight, Timer, Coins } from 'lucide-react'
 import { Avatar, Sheet, Chip, Img } from '../../components/ui'
-import { SalonCard, SectionTitle, WaitBadge } from '../../components/common'
+import { SalonCard, SectionTitle, WaitBadge, CategoryTile, CategoryLabel } from '../../components/common'
 import { categories, getService } from '../../data/mock'
 import { useAuth, useCart, useDb } from '../../store'
 import { brand, formatINR } from '../../config/brand'
@@ -63,7 +63,7 @@ export default function Home() {
           </div>
           <Link to="/app/offers" className="rounded-xl bg-amber-50 px-3 py-1.5 text-right ring-1 ring-amber-100">
             <p className="text-[10px] font-semibold uppercase text-amber-700">Glam points</p>
-            <p className="text-sm font-extrabold text-amber-800">🪙 {points}</p>
+            <p className="flex items-center justify-end gap-1 text-sm font-extrabold text-amber-800"><Coins className="h-3.5 w-3.5" />{points}</p>
           </Link>
         </div>
 
@@ -80,12 +80,7 @@ export default function Home() {
         <section>
           <SectionTitle title="What are you looking for?" />
           <div className="grid grid-cols-3 gap-3">
-            {categories.map((c) => (
-              <button key={c.id} onClick={() => nav(`/app/search?cat=${c.id}`)} className={`flex flex-col items-center gap-1 rounded-2xl bg-gradient-to-b ${c.color} py-3.5 ring-1 ring-black/5 transition active:scale-95`}>
-                <span className="text-3xl">{c.emoji}</span>
-                <span className="text-xs font-bold text-gray-800">{c.name}</span>
-              </button>
-            ))}
+            {categories.map((c) => <CategoryTile key={c.id} cat={c} onClick={() => nav(`/app/search?cat=${c.id}`)} />)}
           </div>
         </section>
 
@@ -165,7 +160,7 @@ export default function Home() {
           <SectionTitle title={`${filtered.length} salons around you`} />
           <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 no-scrollbar">
             <Chip active={!cat} onClick={() => setCat(null)}>All</Chip>
-            {categories.map((c) => <Chip key={c.id} active={cat === c.id} onClick={() => setCat(cat === c.id ? null : c.id)}>{c.emoji} {c.name}</Chip>)}
+            {categories.map((c) => <Chip key={c.id} active={cat === c.id} onClick={() => setCat(cat === c.id ? null : c.id)}><CategoryLabel id={c.id} name={c.name} /></Chip>)}
           </div>
           <div className="space-y-4">
             {filtered.map((s) => <SalonCard key={s.id} salon={s} />)}

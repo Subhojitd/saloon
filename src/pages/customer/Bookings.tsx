@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { Check, CalendarPlus, Navigation, Share2, CalendarCheck, Home, Store, Clock, RotateCcw, X, Star, Coins, MessageCircle } from 'lucide-react'
+import { Check, CalendarPlus, Navigation, Share2, CalendarCheck, Home, Store, Clock, RotateCcw, X, Star, Coins, MessageCircle, Camera } from 'lucide-react'
 import { format, parseISO } from 'date-fns'
 import { Button, Card, Img, Tabs, StatusBadge, Sheet, Stars, Empty, Avatar, toast, cn } from '../../components/ui'
 import { getService, getStylist } from '../../data/mock'
@@ -197,7 +197,7 @@ export default function MyBookings() {
           <div className="my-4"><Stars value={rating} onChange={setRating} size="h-9 w-9" /></div>
           <div className="flex flex-wrap justify-center gap-2">{['On time', 'Great service', 'Clean & hygienic', 'Friendly staff', 'Value for money'].map((t) => <span key={t} className="rounded-full bg-gray-100 px-3 py-1.5 text-xs font-semibold">{t}</span>)}</div>
           <textarea value={text} onChange={(e) => setText(e.target.value)} className="input mt-4 h-24" placeholder="Tell others about your experience…" />
-          <button className="mt-3 w-full rounded-xl border-2 border-dashed border-gray-200 py-3 text-xs font-semibold text-gray-500">📷 Add before / after photos</button>
+          <button className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-gray-200 py-3 text-xs font-semibold text-gray-500"><Camera className="h-4 w-4" />Add before / after photos</button>
           <p className="mt-3 flex items-center gap-1 text-xs font-semibold text-amber-700"><Coins className="h-3.5 w-3.5" />Earn 25 Glam points for reviewing</p>
         </div>
       </Sheet>

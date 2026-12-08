@@ -5,7 +5,8 @@ export type CategoryId = 'men' | 'women' | 'spa' | 'bridal' | 'nails' | 'makeup'
 export interface Category {
   id: CategoryId
   name: string
-  emoji: string
+  image: string
+  tint: string // icon tint classes, e.g. 'bg-sky-50 text-sky-600'
   color: string
 }
 

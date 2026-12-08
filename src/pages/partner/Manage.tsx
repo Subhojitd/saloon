@@ -3,6 +3,7 @@ import { Plus, Pencil, Trash2, Megaphone, UserPlus, Clock, Download, IndianRupee
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts'
 import { Card, PageHeader, Button, Badge, Avatar, Sheet, Toggle, RatingPill, Stars, Table, Stat, Img, Chip, StatusBadge, toast, cn } from '../../components/ui'
 import { categories, stylists as allStylists, weeklyRevenue } from '../../data/mock'
+import { CategoryLabel } from '../../components/common'
 import { useDb } from '../../store'
 import { brand, formatINR } from '../../config/brand'
 import { fmtDuration } from '../../lib/booking'
@@ -74,7 +75,7 @@ export function Services() {
         <div className="flex flex-wrap items-center gap-2 p-4">
           <div className="relative mr-2"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" /><input className="input w-56 pl-9" placeholder="Search services" value={q} onChange={(e) => setQ(e.target.value)} /></div>
           <Chip active={cat === 'all'} onClick={() => setCat('all')}>All</Chip>
-          {categories.map((c) => <Chip key={c.id} active={cat === c.id} onClick={() => setCat(c.id)}>{c.emoji} {c.name}</Chip>)}
+          {categories.map((c) => <Chip key={c.id} active={cat === c.id} onClick={() => setCat(c.id)}><CategoryLabel id={c.id} name={c.name} /></Chip>)}
         </div>
         <Table head={['Service', 'Category', 'Duration', 'Price', 'At home', 'Online', '']}>
           {shown.map((s) => (

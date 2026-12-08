@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
-import { ArrowLeft, Store, Home, Sparkles, Tag, ChevronRight, Coins, Bell, ShieldCheck, Clock, Trash2, CreditCard, Wallet, Banknote, Check, Crown, Plus } from 'lucide-react'
+import { ArrowLeft, Store, Home, Sparkles, Tag, ChevronRight, Coins, Bell, ShieldCheck, Clock, Trash2, CreditCard, Wallet, Banknote, Check, Crown, Plus, Sunrise, Sun, Moon } from 'lucide-react'
 import { Button, Card, Img, Avatar, Sheet, Toggle, CheckCircle, cn, toast, Empty, Badge } from '../../components/ui'
 import { stylists as allStylists } from '../../data/mock'
 import { useAuth, useCart, useDb } from '../../store'
@@ -156,7 +156,7 @@ export default function Checkout() {
             if (!ps.length) return null
             return (
               <div key={p} className="mt-4">
-                <p className="mb-2 text-xs font-semibold text-gray-500">{p === 'Morning' ? '🌤' : p === 'Afternoon' ? '☀️' : '🌙'} {p} <span className="text-gray-400">· {ps.filter((s) => s.available).length} available</span></p>
+                <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-gray-500">{p === 'Morning' ? <Sunrise className="h-3.5 w-3.5 text-amber-500" /> : p === 'Afternoon' ? <Sun className="h-3.5 w-3.5 text-amber-500" /> : <Moon className="h-3.5 w-3.5 text-indigo-500" />} {p} <span className="text-gray-400">· {ps.filter((s) => s.available).length} available</span></p>
                 <div className="grid grid-cols-4 gap-2">
                   {ps.map((s) => (
                     <button
@@ -193,7 +193,7 @@ export default function Checkout() {
           <div className="my-3 border-t border-dashed border-gray-200" />
           <div className="flex items-center gap-3">
             <Coins className="h-5 w-5 text-amber-500" />
-            <div className="flex-1"><p className="text-sm font-bold">Use Glam points</p><p className="text-xs text-gray-500">Balance 🪙 {auth.points} · max 20% of bill</p></div>
+            <div className="flex-1"><p className="text-sm font-bold">Use Glam points</p><p className="text-xs text-gray-500">Balance {auth.points} pts · max 20% of bill</p></div>
             <Toggle checked={cart.usePoints} onChange={(v) => cart.set({ usePoints: v })} />
           </div>
           {!auth.passMember && (
@@ -225,7 +225,7 @@ export default function Checkout() {
             <Row l="Taxes & charges" r={formatINR(bill.taxes)} />
             <div className="border-t border-gray-100 pt-2"><Row l={<b>To pay</b>} r={<b className="text-base">{formatINR(bill.total)}</b>} /></div>
           </div>
-          <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">🪙 You’ll earn <b>{bill.earnPoints} Glam points</b> on this booking</p>
+          <p className="mt-3 flex items-center gap-1.5 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800"><Coins className="h-3.5 w-3.5 shrink-0" />You’ll earn <b>{bill.earnPoints} Glam points</b> on this booking</p>
         </Card>
 
         <div className="flex items-start gap-2 px-1 text-xs text-gray-500">

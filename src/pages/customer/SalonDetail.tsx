@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, Heart, Share2, MapPin, Clock, ShieldCheck, Home, Navigation, Phone, Users, ChevronRight, Check, BadgePercent, Star } from 'lucide-react'
 import { Img, RatingPill, Tabs, Badge, Avatar, Stars, Button, Sheet, Chip, cn, toast } from '../../components/ui'
-import { ServiceRow, WaitBadge, DemoNote } from '../../components/common'
+import { ServiceRow, WaitBadge, DemoNote, CategoryIcon } from '../../components/common'
 import { categories, stylists as allStylists } from '../../data/mock'
 import { useAuth, useCart, useDb } from '../../store'
 import { formatINR } from '../../config/brand'
@@ -115,12 +115,12 @@ export default function SalonDetail() {
             {salon.homeService && (
               <div className="flex items-center gap-2 py-3">
                 <Chip active={!homeOnly} onClick={() => setHomeOnly(false)}>All services</Chip>
-                <Chip active={homeOnly} onClick={() => setHomeOnly(true)}>🏠 Available at home</Chip>
+                <Chip active={homeOnly} onClick={() => setHomeOnly(true)}><span className="inline-flex items-center gap-1.5"><Home className="h-3.5 w-3.5" />Available at home</span></Chip>
               </div>
             )}
             {grouped.map((g) => (
               <div key={g.cat.id}>
-                <h3 className="pt-4 text-base font-extrabold">{g.cat.emoji} {g.cat.name} <span className="font-medium text-gray-400">({g.items.length})</span></h3>
+                <h3 className="flex items-center gap-2 pt-5 text-base font-extrabold"><CategoryIcon id={g.cat.id} boxed />{g.cat.name} <span className="font-medium text-gray-400">({g.items.length})</span></h3>
                 <div className="divide-y divide-dashed divide-gray-200">
                   {g.items.map((s) => <ServiceRow key={s.id} svc={s} selected={inCart.includes(s.id)} onToggle={() => {
                     if (cart.salonId && cart.salonId !== id && cart.serviceIds.length) toast('Cart replaced with this salon')

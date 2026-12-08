@@ -330,7 +330,7 @@ export function Categories() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {categories.map((c, i) => (
           <Card key={c.id} className="flex items-center gap-4 p-5">
-            <span className={cn('flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-b text-3xl', c.color)}>{c.emoji}</span>
+            <Img src={c.image} alt={c.name} className="h-14 w-14 shrink-0 rounded-2xl" />
             <div className="flex-1">
               <p className="font-bold">{c.name}</p>
               <p className="text-xs text-gray-500">{db.salons.filter((s) => s.categories.includes(c.id)).length} salons · {db.services.filter((s) => s.category === c.id).length} services</p>

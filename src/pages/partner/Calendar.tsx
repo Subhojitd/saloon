@@ -95,7 +95,7 @@ export default function Calendar() {
                           style={{ top: (h - 9 + m / 60) * ROW + 2, height: Math.max(30, (dur / 60) * ROW - 4) }}
                           className={cn('absolute inset-x-1.5 overflow-hidden rounded-lg border-l-4 px-2 py-1 text-left text-xs shadow-sm transition hover:shadow-md', statusColor[b.status])}
                         >
-                          <p className="truncate font-bold">{b.customer}{b.mode === 'home' && ' 🏠'}</p>
+                          <p className="flex items-center gap-1 truncate font-bold">{b.customer}{b.mode === 'home' && <Home className="h-3 w-3 shrink-0" />}</p>
                           <p className="truncate opacity-80">{to12h(b.time)} · {getService(b.serviceIds[0])?.name}</p>
                         </button>
                       )

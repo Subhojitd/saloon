@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, Search as SearchIcon, SlidersHorizontal, List, Map, X, Clock } from 'lucide-react'
+import { ArrowLeft, Search as SearchIcon, SlidersHorizontal, List, Map, X, Clock, Home, Zap } from 'lucide-react'
 import { Chip, Sheet, Button, Segmented, Empty, cn } from '../../components/ui'
-import { SalonCard, MapPlaceholder } from '../../components/common'
+import { SalonCard, MapPlaceholder, CategoryLabel } from '../../components/common'
 import { categories } from '../../data/mock'
 import { useAuth, useDb } from '../../store'
 import type { CategoryId, Salon } from '../../data/types'
@@ -27,6 +27,12 @@ export default function Search() {
   const [view, setView] = useState<'list' | 'map'>('list')
   const [filterOpen, setFilterOpen] = useState(false)
   const [picked, setPicked] = useState<Salon | null>(null)
+
+  // Follow the URL when it changes while this page stays mounted (e.g. ?cat=spa link from another screen).
+  useEffect(() => {
+    setCat((params.get('cat') as CategoryId) ?? null)
+    setHome(params.get('home') === '1')
+  }, [params])
 
   const results = useMemo(() => {
     let r = salons.filter((s) => s.city === city && s.status === 'active')
@@ -70,13 +76,13 @@ export default function Search() {
             <SlidersHorizontal className="mr-1 inline h-3.5 w-3.5" />Filters{filterCount ? ` (${filterCount})` : ''}
           </Chip>
           <Chip active={sort !== 'relevance'} onClick={() => setFilterOpen(true)}>Sort ▾</Chip>
-          <Chip active={home} onClick={() => setHome(!home)}>🏠 At home</Chip>
+          <Chip active={home} onClick={() => setHome(!home)}><span className="inline-flex items-center gap-1.5"><Home className="h-3.5 w-3.5" />At home</span></Chip>
           <Chip active={openNow} onClick={() => setOpenNow(!openNow)}>Open now</Chip>
           <Chip active={rating4} onClick={() => setRating4(!rating4)}>Rating 4.5+</Chip>
-          <Chip active={sort === 'wait'} onClick={() => setSort(sort === 'wait' ? 'relevance' : 'wait')}>⚡ Least wait</Chip>
+          <Chip active={sort === 'wait'} onClick={() => setSort(sort === 'wait' ? 'relevance' : 'wait')}><span className="inline-flex items-center gap-1.5"><Zap className="h-3.5 w-3.5" />Least wait</span></Chip>
         </div>
         <div className="-mx-4 flex gap-2 overflow-x-auto px-4 no-scrollbar">
-          {categories.map((c) => <Chip key={c.id} active={cat === c.id} onClick={() => setCat(cat === c.id ? null : c.id)}>{c.emoji} {c.name}</Chip>)}
+          {categories.map((c) => <Chip key={c.id} active={cat === c.id} onClick={() => setCat(cat === c.id ? null : c.id)}><CategoryLabel id={c.id} name={c.name} /></Chip>)}
         </div>
       </div>
 

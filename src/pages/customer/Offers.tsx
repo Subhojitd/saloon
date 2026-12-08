@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import { Copy, Gift, Crown, Check, ArrowLeft, Home, Percent, Zap, Headphones, Users } from 'lucide-react'
+import { Copy, Gift, Crown, Check, ArrowLeft, Home, Percent, Zap, Headphones, Users, Coins } from 'lucide-react'
 import { Button, Card, toast, cn } from '../../components/ui'
 import { useAuth, useDb } from '../../store'
 import { brand } from '../../config/brand'
@@ -19,7 +19,7 @@ export default function Offers() {
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-400 via-amber-500 to-orange-600 p-5 text-white shadow-lg shadow-amber-500/30">
           <span className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" />
           <p className="text-xs font-bold uppercase tracking-wider text-white/80">Glam points · {tier} member</p>
-          <p className="mt-1 text-4xl font-extrabold">🪙 {points}</p>
+          <p className="mt-1 flex items-center gap-2 text-4xl font-extrabold"><Coins className="h-8 w-8" />{points}</p>
           <p className="text-xs text-white/85">= ₹{points} off your next bookings</p>
           <div className="mt-4">
             <div className="h-2 overflow-hidden rounded-full bg-white/25"><div className="h-full rounded-full bg-white" style={{ width: `${Math.min(100, (points / nextAt) * 100)}%` }} /></div>

@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
-import { Heart, MapPin, Clock, ShieldCheck, Home, Users, BadgePercent, Plus, Minus } from 'lucide-react'
+import { Heart, MapPin, Clock, ShieldCheck, Home, Users, BadgePercent, Plus, Minus, Scissors, Sparkles, Leaf, Gem, Hand, Brush, Lightbulb, type LucideIcon } from 'lucide-react'
 import { Img, RatingPill, Badge, cn } from '../ui'
-import type { Salon, Service } from '../../data/types'
+import type { Category, CategoryId, Salon, Service } from '../../data/types'
+import { categories } from '../../data/mock'
 import { brand, formatINR } from '../../config/brand'
 import { useAuth } from '../../store'
 import { fmtDuration, priceLevelLabel } from '../../lib/booking'
@@ -19,6 +20,34 @@ export function Logo({ className, light, suffix }: { className?: string; light?:
         {suffix && <span className={cn('ml-1.5 text-xs font-semibold uppercase tracking-wider', light ? 'text-white/60' : 'text-brand-600')}>{suffix}</span>}
       </span>
     </span>
+  )
+}
+
+const categoryIcons: Record<CategoryId, LucideIcon> = { men: Scissors, women: Sparkles, spa: Leaf, bridal: Gem, nails: Hand, makeup: Brush }
+
+/** Line icon for a category. `boxed` puts it in a tinted rounded square (for headings and cards). */
+export function CategoryIcon({ id, className = 'h-3.5 w-3.5', boxed }: { id: CategoryId; className?: string; boxed?: boolean }) {
+  const Icon = categoryIcons[id]
+  if (!boxed) return <Icon className={className} />
+  const tint = categories.find((c) => c.id === id)?.tint
+  return <span className={cn('inline-flex h-7 w-7 items-center justify-center rounded-lg', tint)}><Icon className="h-4 w-4" /></span>
+}
+
+/** Chip label: icon + name, used in every category filter row. */
+export function CategoryLabel({ id, name }: { id: CategoryId; name: string }) {
+  return <span className="inline-flex items-center gap-1.5"><CategoryIcon id={id} />{name}</span>
+}
+
+/** Photo tile used in the home-screen category grid. */
+export function CategoryTile({ cat, onClick }: { cat: Category; onClick: () => void }) {
+  return (
+    <button onClick={onClick} className="group relative aspect-square overflow-hidden rounded-2xl ring-1 ring-black/5 transition active:scale-95">
+      <Img src={cat.image} alt={cat.name} className="h-full w-full transition duration-300 group-hover:scale-105" />
+      <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+      <span className="absolute inset-x-0 bottom-0 flex items-center gap-1.5 px-2.5 pb-2 text-sm font-bold text-white">
+        <CategoryIcon id={cat.id} className="h-3.5 w-3.5 opacity-90" />{cat.name}
+      </span>
+    </button>
   )
 }
 
@@ -169,7 +198,7 @@ export function QueueBadgeIcon() {
 }
 
 export function DemoNote({ children }: { children: React.ReactNode }) {
-  return <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-800 ring-1 ring-amber-100">💡 {children}</p>
+  return <p className="flex gap-2 rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-800 ring-1 ring-amber-100"><Lightbulb className="h-4 w-4 shrink-0" />{children}</p>
 }
 
 export function SectionTitle({ title, action, className }: { title: string; action?: React.ReactNode; className?: string }) {
