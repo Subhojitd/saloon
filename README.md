@@ -1,10 +1,11 @@
 # Glamr: salon booking marketplace (clickable prototype)
 
-This is a frontend-only demo of a salon booking platform, similar to Swiggy or Zomato but for salons. It has three panels. Everything runs on mock data, and every button works.
+This is a frontend-only demo of a salon booking platform, similar to Swiggy or Zomato but for salons. It has a customer website, a customer mobile app, a salon partner panel and a platform admin panel. Everything runs on mock data, and every button works.
 
 | Panel | URL | Who it's for |
 |---|---|---|
 | Demo landing | `/` | Client pitch: concept, panels, features, revenue model |
+| Customer website | `/web` | Desktop site: search + filters, salon page with booking panel, checkout, account |
 | Customer app | `/app` | Mobile-first. Shows in a phone frame on desktop |
 | Salon partner | `/partner` and `/partner/onboarding` | Salon owners |
 | Platform admin | `/admin` | Your ops team |

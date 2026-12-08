@@ -66,12 +66,12 @@ export function WaitBadge({ salon, compact }: { salon: Salon; compact?: boolean 
   )
 }
 
-export function SalonCard({ salon, variant = 'list' }: { salon: Salon; variant?: 'list' | 'compact' }) {
+export function SalonCard({ salon, variant = 'list', base = '/app' }: { salon: Salon; variant?: 'list' | 'compact'; base?: string }) {
   const { favourites, toggleFav } = useAuth()
   const fav = favourites.includes(salon.id)
   if (variant === 'compact')
     return (
-      <Link to={`/app/salon/${salon.id}`} className="block w-60 shrink-0">
+      <Link to={`${base}/salon/${salon.id}`} className="block w-60 shrink-0">
         <div className="relative overflow-hidden rounded-2xl">
           <Img src={salon.images[0]} alt={salon.name} seed={salon.id.charCodeAt(1)} className="h-36 w-full" />
           {salon.offer && (
@@ -88,7 +88,7 @@ export function SalonCard({ salon, variant = 'list' }: { salon: Salon; variant?:
       </Link>
     )
   return (
-    <Link to={`/app/salon/${salon.id}`} className="block overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-gray-100">
+    <Link to={`${base}/salon/${salon.id}`} className="block overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-gray-100">
       <div className="relative">
         <Img src={salon.images[0]} alt={salon.name} seed={salon.id.charCodeAt(1)} className="h-44 w-full" />
         <button

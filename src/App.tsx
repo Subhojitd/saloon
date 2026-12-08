@@ -21,6 +21,13 @@ import Dashboard from './pages/partner/Dashboard'
 import Calendar from './pages/partner/Calendar'
 import { PartnerQueue, Services, Staff, SlotSettings, PartnerOffers, PartnerReviews, Earnings, SalonProfile } from './pages/partner/Manage'
 
+import { WebLayout } from './pages/web/shared'
+import WebHome from './pages/web/Home'
+import WebSalons from './pages/web/Salons'
+import WebSalon from './pages/web/Salon'
+import WebCheckout, { WebConfirmed } from './pages/web/Checkout'
+import WebAccount, { WebOffers } from './pages/web/Account'
+
 import { Overview, Approvals, Salons, Customers, AllBookings, Coupons, Categories, Payouts, Support } from './pages/admin/Admin'
 
 function ScrollTop() {
@@ -96,6 +103,16 @@ export default function App() {
             <Route path="profile" element={<Profile />} />
             <Route path="queue" element={<Queue />} />
           </Route>
+        </Route>
+
+        <Route path="/web" element={<WebLayout />}>
+          <Route index element={<WebHome />} />
+          <Route path="salons" element={<WebSalons />} />
+          <Route path="salon/:id" element={<WebSalon />} />
+          <Route path="checkout" element={<WebCheckout />} />
+          <Route path="booking/:id" element={<WebConfirmed />} />
+          <Route path="account" element={<WebAccount />} />
+          <Route path="offers" element={<WebOffers />} />
         </Route>
 
         <Route path="/partner/onboarding" element={<PartnerOnboarding />} />

@@ -1,3 +1,4 @@
+import { format } from 'date-fns'
 import type {
   Booking, Category, Customer, Offer, Review, Salon, Service, Stylist, Ticket, CategoryId,
 } from './types'
@@ -189,7 +190,7 @@ const today = new Date()
 const iso = (offset: number) => {
   const d = new Date(today)
   d.setDate(d.getDate() + offset)
-  return d.toISOString().slice(0, 10)
+  return format(d, 'yyyy-MM-dd') // local date, not UTC (IST is ahead of UTC)
 }
 
 const custNames = ['Ananya Ghosh', 'Sourav Mitra', 'Kavya Reddy', 'Nikhil Paul', 'Shreya Dutta', 'Aman Kapoor', 'Tina Banerjee', 'Rohit Singh', 'Megha Jain', 'Arnab Chatterjee']

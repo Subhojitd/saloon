@@ -128,6 +128,8 @@ const seedQueue: QueueEntry[] = [
   { token: 44, name: 'Aman K.', service: 'Hair + Beard Combo', joinedAt: '16:10', status: 'waiting' },
 ]
 
+const demoDay = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate() }
+
 const seed = () => ({
   salons: seedSalons,
   services: seedServices,
@@ -177,6 +179,7 @@ export const useDb = create<DbState>()(
       leaveQueue: () => set({ myQueueToken: null }),
       reset: () => set(seed()),
     }),
-    { name: 'glamr-db', version: 1 },
+    // Version = local calendar day, so demo data ("today's" bookings, queue) reseeds fresh each day.
+    { name: 'glamr-db', version: demoDay(), migrate: () => seed() as unknown as DbState },
   ),
 )

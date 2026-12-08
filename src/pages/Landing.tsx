@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
-import { Smartphone, Store, ShieldCheck, ArrowRight, CalendarCheck, Users, Home, BadgePercent, Star, Crown, Sparkles, Bell, RotateCcw, Image as ImageIcon, MapPin, Wallet } from 'lucide-react'
+import { Monitor, Smartphone, Store, ShieldCheck, ArrowRight, CalendarCheck, Users, Home, BadgePercent, Star, Crown, Sparkles, Bell, RotateCcw, Image as ImageIcon, MapPin, Wallet } from 'lucide-react'
 import { Logo } from '../components/common'
 import { Img } from '../components/ui'
 import { IMG } from '../data/mock'
 import { brand } from '../config/brand'
 
 const panels = [
+  { to: '/web', icon: Monitor, title: 'Customer website', text: 'Full desktop site: search with filters, salon pages with a live booking panel, checkout and account.', tag: 'Desktop web', grad: 'from-rose-500 to-plum-600' },
   { to: '/app', icon: Smartphone, title: 'Customer app', text: 'Discover salons, pick a stylist, book a slot, join live queues, and pay with UPI.', tag: 'Mobile-first', grad: 'from-brand-500 to-brand-700' },
   { to: '/partner', icon: Store, title: 'Salon partner panel', text: 'Bookings calendar, walk-in queue, services, staff, offers, reviews and weekly payouts.', tag: 'For salon owners', grad: 'from-gray-800 to-gray-950' },
   { to: '/admin', icon: ShieldCheck, title: 'Platform admin', text: 'Approve salons, manage commission, coupons, customers, refunds and support.', tag: 'For your team', grad: 'from-plum-600 to-plum-900' },
@@ -43,7 +44,7 @@ export default function Landing() {
           <p className="mt-5 max-w-lg text-lg text-gray-600">{brand.name} connects customers with nearby salons. Customers book slots or walk in with zero waiting. Salons fill empty chairs and run their business from one dashboard.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/app" className="btn bg-brand-600 px-6 py-3.5 text-white shadow-lg shadow-brand-600/30 hover:bg-brand-700">Open customer app <ArrowRight className="h-5 w-5" /></Link>
-            <button onClick={() => document.getElementById('panels')?.scrollIntoView({ behavior: 'smooth' })} className="btn border border-gray-200 px-6 py-3.5 hover:bg-gray-50">See all 3 panels</button>
+            <button onClick={() => document.getElementById('panels')?.scrollIntoView({ behavior: 'smooth' })} className="btn border border-gray-200 px-6 py-3.5 hover:bg-gray-50">See all 4 views</button>
           </div>
           <div className="mt-8 flex items-center gap-6 text-sm text-gray-500">
             <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4 text-brand-600" />Kolkata · Bangalore</span>
@@ -69,9 +70,9 @@ export default function Landing() {
 
       <section id="panels" className="bg-gray-50 py-16">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className="text-center text-3xl font-extrabold tracking-tight">One platform, three experiences</h2>
+          <h2 className="text-center text-3xl font-extrabold tracking-tight">One platform, four experiences</h2>
           <p className="mt-2 text-center text-gray-500">Click any panel to explore. All data is mock data and every button works.</p>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
             {panels.map((p) => (
               <Link key={p.to} to={p.to} className="group overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-gray-100 transition hover:-translate-y-1 hover:shadow-xl">
                 <div className={`bg-gradient-to-br ${p.grad} p-6 text-white`}>

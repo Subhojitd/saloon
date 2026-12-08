@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { format } from 'date-fns'
 import { Link, useNavigate } from 'react-router-dom'
 import { Check, Store, MapPin, FileText, Landmark, Upload, Clock, ArrowLeft, Scissors, TrendingUp, Wallet, CalendarCheck } from 'lucide-react'
 import { Button, Card, Chip, cn, toast } from '../../components/ui'
@@ -28,7 +29,7 @@ export default function PartnerOnboarding() {
       id: `s${Date.now()}`, name: form.name, area: form.area, city: form.city, address: `${form.address}, ${form.area}, ${form.city} ${form.pin}`,
       rating: 0, reviewCount: 0, distanceKm: 3.2, priceLevel: 2, gender: form.type as 'unisex', categories: form.cats, images: [IMG.salon4, IMG.hair],
       openTime: '10:00', closeTime: '21:00', isOpen: true, homeService: false, walkIn: true, queueCount: 0, waitMin: 0, hygieneVerified: false,
-      amenities: ['AC', 'Wi-Fi'], about: 'Newly registered salon.', owner: form.owner, phone: `+91 ${form.phone}`, status: 'pending', commissionPct: brand.commissionPct, joined: new Date().toISOString().slice(0, 10), gst: form.gst,
+      amenities: ['AC', 'Wi-Fi'], about: 'Newly registered salon.', owner: form.owner, phone: `+91 ${form.phone}`, status: 'pending', commissionPct: brand.commissionPct, joined: format(new Date(), 'yyyy-MM-dd'), gst: form.gst,
     })
     setStep(4)
   }

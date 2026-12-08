@@ -56,7 +56,8 @@ export function DemoSwitcher({ dark }: { dark?: boolean }) {
           <p className="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-gray-400">Switch demo view</p>
           {[
             ['/', 'Demo home'],
-            ['/app', 'Customer app'],
+            ['/web', 'Customer website (desktop)'],
+            ['/app', 'Customer app (mobile)'],
             ['/partner', 'Salon partner panel'],
             ['/admin', 'Platform admin'],
           ].map(([to, l]) => (
